@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aryan Upadhyay | IT Services</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #fffbea;
+      --surface: #ffffff;
+      --surface-2: #fff3bf;
+      --accent: #facc15;
+      --accent-2: #ca8a04;
+      --text: #06152a;
+      --muted: #334155;
+      --border: #fde68a;
+      --radius: 8px;
+      --font-display: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-display);
+      line-height: 1.6;
+    }
+
+    nav.site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 6%;
+      background: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .site-nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.6rem;
+      align-items: center;
+    }
+
+    .site-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .95rem;
+      transition: color .2s;
+    }
+
+    .site-nav a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #06152a !important;
+      padding: .5rem 1rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+    }
+
+    .hero {
+      min-height: 86vh;
+      display: grid;
+      place-items: center;
+      padding: 5rem 6%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, rgba(16, 185, 129, .14), transparent 40%),
+        radial-gradient(circle at 78% 20%, rgba(56, 189, 248, .16), transparent 30%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      width: min(1100px, 100%);
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 3rem;
+      align-items: center;
+      position: relative;
+    }
+
+    .eyebrow {
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 5vw, 4.8rem);
+      font-weight: 850;
+      line-height: 1.05;
+      max-width: 780px;
+      margin-bottom: 1.3rem;
+    }
+
+    h1 span { color: var(--accent); }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 610px;
+      margin-bottom: 2rem;
+    }
+
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: .72rem 1.4rem;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform .15s, opacity .15s, border-color .15s;
+    }
+
+    .btn:hover { transform: translateY(-2px); opacity: .92; }
+    .btn-primary { background: var(--accent); color: #06152a; }
+    .btn-outline { border: 1.5px solid var(--border); color: var(--text); }
+
+    .hero-panel {
+      background: rgba(255, 255, 255, .9);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .25);
+    }
+
+    .metric {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .metric:last-child { border-bottom: 0; }
+    .metric strong { display: block; font-size: 1.45rem; color: var(--text); }
+    .metric span { color: var(--muted); font-size: .94rem; }
+
+    section { padding: 5rem 6%; }
+
+    .section-inner { width: min(1100px, 100%); margin: 0 auto; }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: .7rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 650px;
+      margin-bottom: 2.5rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      transition: border-color .2s, transform .2s;
+    }
+
+    .card:hover { border-color: var(--accent); transform: translateY(-4px); }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius);
+      background: rgba(16, 185, 129, .12);
+      color: var(--accent);
+      font-weight: 900;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 { font-size: 1.12rem; margin-bottom: .55rem; }
+    .card p { color: var(--muted); font-size: .95rem; }
+
+    .package-price {
+      display: block;
+      color: var(--accent);
+      font-size: 1.55rem;
+      font-weight: 850;
+      margin: .7rem 0;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: .55rem;
+      margin-top: 1rem;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .feature-list li::before {
+      content: '+';
+      color: var(--accent);
+      font-weight: 900;
+      margin-right: .5rem;
+    }
+
+    .about {
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .about-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .about-box p { color: var(--muted); }
+    .about-box strong { color: var(--text); }
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact-box {
+      width: min(780px, 100%);
+      margin: 0 auto;
+      padding: 2.5rem;
+      background: linear-gradient(135deg, rgba(16, 185, 129, .14), rgba(56, 189, 248, .1));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.7rem;
+    }
+
+    .contact-links a {
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: .8rem 1rem;
+      background: rgba(255, 255, 255, .72);
+    }
+
+    .inquiry-form {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2rem;
+      text-align: left;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .inquiry-form label {
+      display: grid;
+      gap: .45rem;
+      color: var(--text);
+      font-size: .92rem;
+      font-weight: 700;
+    }
+
+    .inquiry-form input,
+    .inquiry-form select,
+    .inquiry-form textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: .85rem 1rem;
+      background: rgba(255, 255, 255, .86);
+      color: var(--text);
+      font: inherit;
+      outline: none;
+    }
+
+    .inquiry-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .inquiry-form input:focus,
+    .inquiry-form select:focus,
+    .inquiry-form textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, .14);
+    }
+
+    .inquiry-form button {
+      border: 0;
+      justify-self: start;
+    }
+
+    .calculator-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .calc-form {
+      display: grid;
+      gap: 1.2rem;
+    }
+
+    .calc-form label {
+      display: grid;
+      gap: .5rem;
+      color: var(--text);
+      font-size: .92rem;
+      font-weight: 700;
+    }
+
+    .calc-form input[type="number"],
+    .calc-form input[type="range"] {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: .85rem 1rem;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      outline: none;
+    }
+
+    .calc-form input[type="number"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, .14);
+    }
+
+    .calc-form input[type="range"] {
+      padding: 0;
+      accent-color: var(--accent-2);
+      cursor: pointer;
+    }
+
+    .calc-range-value {
+      font-weight: 400;
+      color: var(--accent-2);
+      float: right;
+    }
+
+    .calc-result {
+      background: linear-gradient(135deg, rgba(16, 185, 129, .14), rgba(56, 189, 248, .1));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      display: grid;
+      gap: 1.1rem;
+      align-self: stretch;
+    }
+
+    .calc-emi {
+      text-align: center;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .calc-emi span {
+      display: block;
+      color: var(--muted);
+      font-size: .88rem;
+      margin-bottom: .4rem;
+    }
+
+    .calc-emi strong {
+      font-size: 2.1rem;
+      color: var(--text);
+    }
+
+    .calc-breakdown {
+      display: grid;
+      gap: .7rem;
+    }
+
+    .calc-breakdown div {
+      display: flex;
+      justify-content: space-between;
+      font-size: .95rem;
+      color: var(--muted);
+    }
+
+    .calc-breakdown strong { color: var(--text); }
+
+    .calc-note {
+      font-size: .8rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      .calculator-box { grid-template-columns: 1fr; }
+    }
+
+    .blog-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .blog-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: rgba(202, 138, 4, .12);
+      color: var(--accent-2);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      padding: .3rem .7rem;
+      border-radius: 999px;
+      margin-bottom: .9rem;
+    }
+
+    .blog-date {
+      color: var(--muted);
+      font-size: .85rem;
+      margin-top: 1rem;
+    }
+
+    .blog-card a.read-more {
+      display: inline-block;
+      margin-top: .8rem;
+      color: var(--accent-2);
+      font-weight: 700;
+      font-size: .9rem;
+      text-decoration: none;
+    }
+
+    .blog-card a.read-more:hover { text-decoration: underline; }
+
+    .faq-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0 1.6rem;
+      transition: border-color .2s;
+    }
+
+    .faq-item[open] { border-color: var(--accent); }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1.3rem 0;
+      font-weight: 700;
+      font-size: 1.02rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: '+';
+      flex-shrink: 0;
+      color: var(--accent-2);
+      font-size: 1.3rem;
+      font-weight: 900;
+      transition: transform .2s;
+    }
+
+    .faq-item[open] summary::after { transform: rotate(45deg); }
+
+    .faq-item p {
+      color: var(--muted);
+      padding-bottom: 1.3rem;
+      margin: 0;
+    }
+
+    .form-status {
+      margin-top: 1rem;
+      font-size: .92rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .form-status.show { display: block; }
+    .form-status.success { color: #15803d; }
+    .form-status.error { color: #b91c1c; }
+
+    .btn[disabled] { opacity: .6; cursor: not-allowed; transform: none; }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 120;
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #25d366;
+      color: #ffffff;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, .35);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .whatsapp-float:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, .42);
+    }
+
+    .whatsapp-float svg {
+      width: 30px;
+      height: 30px;
+      fill: currentColor;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.6rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 760px) {
+      nav.site-nav { align-items: flex-start; gap: 1rem; flex-direction: column; }
+      .site-nav ul { width: 100%; gap: .9rem; flex-wrap: wrap; }
+      .hero-content, .about-grid { grid-template-columns: 1fr; }
+      .hero { min-height: auto; padding-top: 4rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .btn-group, .contact-links { flex-direction: column; }
+      .btn, .contact-links a { width: 100%; }
+      .whatsapp-float { right: 16px; bottom: 16px; }
+      footer { flex-direction: column; text-align: center; }
+    }
+
+  </style>
+</head>
+<body>
+  <nav class="site-nav">
+    <a class="logo" href="#home">Aryan <span>IT</span></a>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#what-we-do">What We Do</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#packages">Packages</a></li>
+      <li><a href="#loan-calculator">Loan Calculator</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#faqs">FAQs</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div>
+        <p class="eyebrow">IT solutions by Aryan Upadhyay</p>
+        <h1>Grow your business with smart <span>digital services</span></h1>
+        <p>We help businesses build a stronger online presence through digital marketing, modern websites, and Android application solutions.</p>
+        <div class="btn-group">
+          <a href="#services" class="btn btn-primary">View Services</a>
+          <a href="tel:+916397045447" class="btn btn-outline">Call Now</a>
+        </div>
+      </div>
+      <div class="hero-panel" aria-label="Business highlights">
+        <div class="metric">
+          <strong>Digital Growth</strong>
+          <span>Marketing strategies for better reach, leads, and brand visibility.</span>
+        </div>
+        <div class="metric">
+          <strong>Android Apps</strong>
+          <span>Practical mobile application solutions for businesses and startups.</span>
+        </div>
+        <div class="metric">
+          <strong>IT Support</strong>
+          <span>Clear guidance, reliable delivery, and business-focused technology help.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="what-we-do">
+    <div class="section-inner">
+      <h2 class="section-title">What We Do</h2>
+      <p class="section-sub">We build practical digital solutions for local businesses, schools, hospitals, startups, and growing brands in Agra.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">WEB</div>
+          <h3>Website Development Agra</h3>
+          <p>Professional websites for businesses in Agra with responsive layouts, clear service pages, and strong customer-focused design.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">EC</div>
+          <h3>E-Commerce Solutions</h3>
+          <p>Online store development with product pages, order flow, payment support, and easy management for selling online.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">HMS</div>
+          <h3>Hospital Management System</h3>
+          <p>Hospital software for patient records, appointments, billing, departments, reports, and everyday healthcare operations.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">APP</div>
+          <h3>Mobile App Development Android and iOS</h3>
+          <p>Mobile app development for Android and iOS platforms, built for business services, customer booking, and digital growth.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">SEO</div>
+          <h3>Digital Marketing and SEO in Agra</h3>
+          <p>SEO, social media marketing, lead generation, and online promotion to help Agra businesses improve visibility and reach.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">SMS</div>
+          <h3>School Management System</h3>
+          <p>School software for admissions, attendance, fees, student records, staff work, notices, and academic administration.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="section-inner">
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-sub">Complete IT and digital solutions designed to help your business look professional, reach customers, and work better online.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">DM</div>
+          <h3>Digital Marketing</h3>
+          <p>Social media growth, online campaigns, brand promotion, lead generation, and visibility strategies for your business.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">APP</div>
+          <h3>Android Application</h3>
+          <p>Android app planning and development for business ideas, service platforms, and customer-focused mobile experiences.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">WEB</div>
+          <h3>Website Development</h3>
+          <p>Professional, responsive websites that present your services clearly and work smoothly on mobile, tablet, and desktop.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">IT</div>
+          <h3>IT Consulting</h3>
+          <p>Simple, practical technology guidance to help you choose the right tools and improve your digital workflow.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">ERP</div>
+          <h3>Hospital Management ERP</h3>
+          <p>Integrated hospital management solutions for appointments, billing, patient records, departments, and daily operations.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">CS</div>
+          <h3>Customized Software</h3>
+          <p>Custom business software designed around your workflow, reporting needs, customer management, and internal processes.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">EC</div>
+          <h3>E-Commerce Solution</h3>
+          <p>Online store setup with product listings, responsive design, shopping flow, payment support, and order management features.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">OC</div>
+          <h3>Online Company Setup</h3>
+          <p>Digital setup support for new companies, including online presence, essential tools, professional profiles, and launch guidance.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">SMS</div>
+          <h3>School Management System</h3>
+          <p>School software for admissions, student records, attendance, fees, notices, staff work, and academic administration.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="section-inner">
+      <h2 class="section-title">Portfolio</h2>
+      <p class="section-sub">A quick look at the kind of digital projects we create for businesses, schools, hospitals, and online brands.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">WEB</div>
+          <h3>Business Website</h3>
+          <p>Responsive company websites with service pages, contact forms, call buttons, and a professional brand presentation.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">EC</div>
+          <h3>E-Commerce Store</h3>
+          <p>Online shopping websites with product catalogs, order flow, payment support, and mobile-friendly customer experience.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">ERP</div>
+          <h3>Management Software</h3>
+          <p>Custom systems for hospitals, schools, offices, and service businesses to manage daily work in one place.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages">
+    <div class="section-inner">
+      <h2 class="section-title">Packages</h2>
+      <p class="section-sub">Flexible website, marketing, app, and software packages based on your business needs, features, and timeline.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">S</div>
+          <h3>Starter Website</h3>
+          <strong class="package-price">Contact for Price</strong>
+          <p>Best for new businesses that need a clean online presence quickly.</p>
+          <ul class="feature-list">
+            <li>Responsive website</li>
+            <li>Basic pages and contact details</li>
+            <li>Call and WhatsApp buttons</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-icon">B</div>
+          <h3>Business Growth</h3>
+          <strong class="package-price">Contact for Price</strong>
+          <p>Best for businesses that want website, SEO, and digital marketing support.</p>
+          <ul class="feature-list">
+            <li>Website development</li>
+            <li>SEO setup</li>
+            <li>Social media promotion support</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-icon">P</div>
+          <h3>Premium Software</h3>
+          <strong class="package-price">Custom Quote</strong>
+          <p>Best for custom software, school systems, hospital systems, and mobile apps.</p>
+          <ul class="feature-list">
+            <li>Custom feature planning</li>
+            <li>Android and iOS app options</li>
+            <li>Admin panel and reports</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="loan-calculator">
+    <div class="section-inner">
+      <h2 class="section-title">Loan Calculator</h2>
+      <p class="section-sub">Estimate your monthly EMI, total interest, and total payment for a business or project loan.</p>
+      <div class="calculator-box">
+        <div class="calc-form">
+          <label>
+            Loan Amount (₹)
+            <input type="number" id="loan-amount" min="1000" step="1000" value="500000">
+          </label>
+          <label>
+            Interest Rate (% per annum)
+            <span class="calc-range-value" id="rate-value">10%</span>
+            <input type="range" id="loan-rate" min="1" max="30" step="0.1" value="10">
+          </label>
+          <label>
+            Loan Tenure (Years)
+            <span class="calc-range-value" id="tenure-value">5 yrs</span>
+            <input type="range" id="loan-tenure" min="1" max="30" step="1" value="5">
+          </label>
+        </div>
+        <div class="calc-result">
+          <div class="calc-emi">
+            <span>Monthly EMI</span>
+            <strong id="calc-emi-value">₹0</strong>
+          </div>
+          <div class="calc-breakdown">
+            <div><span>Principal Amount</span> <strong id="calc-principal">₹0</strong></div>
+            <div><span>Total Interest</span> <strong id="calc-interest">₹0</strong></div>
+            <div><span>Total Payment</span> <strong id="calc-total">₹0</strong></div>
+          </div>
+          <p class="calc-note">This calculator gives an approximate estimate. Contact us for exact financing or project cost guidance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog">
+    <div class="section-inner">
+      <h2 class="section-title">Blog</h2>
+      <p class="section-sub">Tips, guides, and insights on websites, digital marketing, and software to help your business grow online.</p>
+      <div class="cards">
+        <div class="card blog-card">
+          <span class="blog-tag">Website</span>
+          <h3>5 Signs Your Business Needs a New Website</h3>
+          <p>How to tell when an outdated website is costing you customers, and what to prioritize in a redesign.</p>
+          <span class="blog-date">Published: July 2026</span>
+          <a class="read-more" href="#contact">Read More &rarr;</a>
+        </div>
+        <div class="card blog-card">
+          <span class="blog-tag">Digital Marketing</span>
+          <h3>SEO Basics for Small Businesses in Agra</h3>
+          <p>Simple, practical SEO steps local businesses can use to show up higher in search results and attract more customers.</p>
+          <span class="blog-date">Published: June 2026</span>
+          <a class="read-more" href="#contact">Read More &rarr;</a>
+        </div>
+        <div class="card blog-card">
+          <span class="blog-tag">Software</span>
+          <h3>Why Schools and Hospitals Need Management Software</h3>
+          <p>How management systems reduce paperwork, save staff time, and improve daily operations for institutions.</p>
+          <span class="blog-date">Published: June 2026</span>
+          <a class="read-more" href="#contact">Read More &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faqs">
+    <div class="section-inner">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-sub">Answers to common questions about our services, process, and pricing.</p>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>What services do you offer?</summary>
+          <p>We offer website development, e-commerce solutions, digital marketing and SEO, Android and iOS app development, hospital and school management systems, and custom software built around your business needs.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How much does a website cost?</summary>
+          <p>Pricing depends on the features, pages, and complexity you need. Contact us with your requirements and we will share a package or custom quote that fits your budget.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How long does it take to build a website or app?</summary>
+          <p>A basic website usually takes a few days to a couple of weeks, while custom software or apps can take longer depending on the features required. We will give you a clear timeline after discussing your project.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do you provide support after the project is delivered?</summary>
+          <p>Yes, we provide after-delivery support for updates, fixes, and guidance so your website, app, or software keeps running smoothly.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do you work with businesses outside Agra?</summary>
+          <p>Yes, while we are based in Agra, we work with businesses, schools, and hospitals across India remotely through calls, WhatsApp, and email.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I get started?</summary>
+          <p>Simply fill out the contact form below, message us on WhatsApp, or call us directly. We will discuss your requirements and guide you on the next steps.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="section-inner about-grid">
+      <div>
+        <h2 class="section-title">About Us</h2>
+        <p class="section-sub">Aryan Upadhyay provides IT services focused on helping businesses grow online with clean design, mobile-first thinking, and result-oriented digital work.</p>
+      </div>
+      <div class="about-box">
+        <p><strong>Owner:</strong> Aryan Upadhyay</p>
+        <p>We create technology solutions that are simple to understand, easy to use, and built around real business needs. Whether you need digital marketing support, a professional website, or an Android application, we can help you move from idea to launch.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="contact-box">
+      <h2 class="section-title">Start Your IT Project</h2>
+      <p class="section-sub">Contact Aryan Upadhyay for digital marketing, Android applications, websites, and IT service support.</p>
+      <div class="contact-links">
+        <a href="mailto:upadhyayaryan133@gmail.com">upadhyayaryan133@gmail.com</a>
+        <a href="tel:+916397045447">+91 6397045447</a>
+        <a href="https://wa.me/916397045447" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <form class="inquiry-form" id="inquiry-form">
+        <div class="form-row">
+          <label>
+            Your Name
+            <input type="text" name="Name" placeholder="Enter your name" required>
+          </label>
+          <label>
+            Phone Number
+            <input type="tel" name="Phone" placeholder="Enter phone number" required>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>
+            Email Address
+            <input type="email" name="Email" placeholder="Enter email address" required>
+          </label>
+          <label>
+            Service Interested In
+            <select name="Service" required>
+              <option value="">Select a service</option>
+              <option>Website Development</option>
+              <option>E-Commerce Solution</option>
+              <option>Hospital Management System</option>
+              <option>Mobile App Development</option>
+              <option>Digital Marketing and SEO</option>
+              <option>School Management System</option>
+              <option>Customized Software</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          Inquiry Message
+          <textarea name="Message" placeholder="Tell us about your requirement" required></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary" id="inquiry-submit">Send Inquiry</button>
+        <p class="form-status" id="form-status"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <span>Copyright 2026 Aryan Upadhyay. All rights reserved.</span>
+    <div>
+      <a href="#what-we-do">What We Do</a> &nbsp;|&nbsp;
+      <a href="#services">Services</a> &nbsp;|&nbsp;
+      <a href="#portfolio">Portfolio</a> &nbsp;|&nbsp;
+      <a href="#packages">Packages</a> &nbsp;|&nbsp;
+      <a href="#loan-calculator">Loan Calculator</a> &nbsp;|&nbsp;
+      <a href="#blog">Blog</a> &nbsp;|&nbsp;
+      <a href="#faqs">FAQs</a> &nbsp;|&nbsp;
+      <a href="#about">About Us</a> &nbsp;|&nbsp;
+      <a href="#contact">Contact</a>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/916397045447" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16.04 3.2A12.7 12.7 0 0 0 5.27 22.64L3.2 30l7.54-1.98A12.69 12.69 0 1 0 16.04 3.2Zm0 23.22c-1.9 0-3.76-.51-5.38-1.48l-.39-.23-4.47 1.17 1.19-4.35-.25-.42a10.47 10.47 0 1 1 9.3 5.31Zm5.74-7.84c-.31-.16-1.86-.92-2.15-1.02-.29-.11-.5-.16-.71.16-.21.31-.82 1.02-1 1.23-.18.21-.37.24-.68.08-.31-.16-1.33-.49-2.53-1.56-.94-.83-1.57-1.86-1.75-2.18-.18-.31-.02-.48.14-.64.14-.14.31-.37.47-.55.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.6c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.62s1.12 3.04 1.28 3.25c.16.21 2.21 3.37 5.35 4.72.75.32 1.33.51 1.78.65.75.24 1.43.21 1.97.13.6-.09 1.86-.76 2.12-1.49.26-.73.26-1.36.18-1.49-.08-.13-.29-.21-.6-.37Z"/>
+    </svg>
+  </a>
+
+  <!--
+    EmailJS setup — replace the placeholders below with your own EmailJS values:
+    1. Create a free account at https://www.emailjs.com
+    2. Add an Email Service (e.g. Gmail) and copy its Service ID
+    3. Create an Email Template with variables: {{Name}}, {{Phone}}, {{Email}}, {{Service}}, {{Message}}
+       and copy its Template ID
+    4. Go to Account > General and copy your Public Key
+    5. Replace YOUR_PUBLIC_KEY, YOUR_SERVICE_ID, YOUR_TEMPLATE_ID below with your real values
+  -->
+  <script>
+    (function () {
+      var amountEl = document.getElementById("loan-amount");
+      var rateEl = document.getElementById("loan-rate");
+      var tenureEl = document.getElementById("loan-tenure");
+      var rateValueEl = document.getElementById("rate-value");
+      var tenureValueEl = document.getElementById("tenure-value");
+      var emiValueEl = document.getElementById("calc-emi-value");
+      var principalEl = document.getElementById("calc-principal");
+      var interestEl = document.getElementById("calc-interest");
+      var totalEl = document.getElementById("calc-total");
+
+      function formatINR(num) {
+        return "₹" + Math.round(num).toLocaleString("en-IN");
+      }
+
+      function calculateEMI() {
+        var principal = parseFloat(amountEl.value) || 0;
+        var annualRate = parseFloat(rateEl.value) || 0;
+        var years = parseFloat(tenureEl.value) || 0;
+
+        rateValueEl.textContent = annualRate + "%";
+        tenureValueEl.textContent = years + (years === 1 ? " yr" : " yrs");
+
+        var months = years * 12;
+        var monthlyRate = annualRate / 12 / 100;
+
+        var emi = 0;
+        if (principal > 0 && months > 0) {
+          if (monthlyRate === 0) {
+            emi = principal / months;
+          } else {
+            var r = Math.pow(1 + monthlyRate, months);
+            emi = (principal * monthlyRate * r) / (r - 1);
+          }
+        }
+
+        var totalPayment = emi * months;
+        var totalInterest = totalPayment - principal;
+
+        emiValueEl.textContent = formatINR(emi) + " /mo";
+        principalEl.textContent = formatINR(principal);
+        interestEl.textContent = formatINR(totalInterest > 0 ? totalInterest : 0);
+        totalEl.textContent = formatINR(totalPayment > 0 ? totalPayment : 0);
+      }
+
+      [amountEl, rateEl, tenureEl].forEach(function (el) {
+        el.addEventListener("input", calculateEMI);
+      });
+
+      calculateEMI();
+    })();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    (function () {
+      emailjs.init({ publicKey: "YOUR_PUBLIC_KEY" });
+
+      var form = document.getElementById("inquiry-form");
+      var submitBtn = document.getElementById("inquiry-submit");
+      var statusEl = document.getElementById("form-status");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        statusEl.className = "form-status show";
+        statusEl.textContent = "Sending your inquiry...";
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+
+        emailjs.sendForm("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", form)
+          .then(function () {
+            statusEl.className = "form-status show success";
+            statusEl.textContent = "Thank you! Your inquiry has been sent. We will get back to you soon.";
+            form.reset();
+          })
+          .catch(function (error) {
+            statusEl.className = "form-status show error";
+            statusEl.textContent = "Sorry, something went wrong. Please try again or contact us directly on WhatsApp/phone.";
+            console.error("EmailJS error:", error);
+          })
+          .finally(function () {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Send Inquiry";
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
